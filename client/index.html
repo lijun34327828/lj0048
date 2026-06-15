@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>极速跑酷 - Side Scroller</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <div id="game-container">
+      <canvas id="game-canvas" width="960" height="540"></canvas>
+      
+      <div id="hud">
+        <div class="hud-left">
+          <div id="health-bar" class="hud-item">
+            <span class="hud-label">生命</span>
+            <div id="hearts" class="hearts"></div>
+          </div>
+          <div id="score-display" class="hud-item">
+            <span class="hud-label">得分</span>
+            <span id="score-value">0</span>
+          </div>
+        </div>
+        <div class="hud-right">
+          <div id="level-display" class="hud-item">
+            <span class="hud-label">关卡</span>
+            <span id="level-name">绿野仙踪</span>
+          </div>
+        </div>
+      </div>
+      
+      <div id="progress-bar-container">
+        <div id="progress-bar"></div>
+        <div id="progress-text">0%</div>
+      </div>
+      
+      <div id="power-up-indicators"></div>
+      
+      <div id="start-screen" class="overlay">
+        <div class="menu-panel">
+          <h1 class="game-title">🏃 极速跑酷</h1>
+          <p class="subtitle">横向卷轴冒险游戏</p>
+          
+          <div id="level-select">
+            <h2>选择关卡</h2>
+            <div id="level-list"></div>
+          </div>
+          
+          <div class="controls-info">
+            <h3>操作说明</h3>
+            <div class="control-keys">
+              <div class="key-group">
+                <span class="key">空格</span> / <span class="key">W</span> / <span class="key">↑</span>
+                <span class="key-desc">跳跃（可二段跳）</span>
+              </div>
+              <div class="key-group">
+                <span class="key">Shift</span> / <span class="key">J</span>
+                <span class="key-desc">冲刺</span>
+              </div>
+              <div class="key-group">
+                <span class="key">A</span> / <span class="key">←</span>
+                <span class="key-desc">向左移动</span>
+              </div>
+              <div class="key-group">
+                <span class="key">D</span> / <span class="key">→</span>
+                <span class="key-desc">向右移动</span>
+              </div>
+            </div>
+            <p class="touch-hint">📱 触屏设备：点击屏幕跳跃，双击冲刺</p>
+          </div>
+          
+          <button id="start-btn" class="btn btn-primary">开始游戏</button>
+        </div>
+      </div>
+      
+      <div id="pause-screen" class="overlay hidden">
+        <div class="menu-panel">
+          <h2>⏸️ 游戏暂停</h2>
+          <button id="resume-btn" class="btn btn-primary">继续游戏</button>
+          <button id="restart-btn" class="btn btn-secondary">重新开始</button>
+          <button id="menu-btn" class="btn btn-secondary">返回主菜单</button>
+        </div>
+      </div>
+      
+      <div id="gameover-screen" class="overlay hidden">
+        <div class="menu-panel">
+          <h2 id="gameover-title">💀 游戏结束</h2>
+          <div class="result-stats">
+            <div class="stat-item">
+              <span class="stat-label">最终得分</span>
+              <span id="final-score" class="stat-value">0</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-label">行进距离</span>
+              <span id="final-distance" class="stat-value">0m</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-label">完成进度</span>
+              <span id="final-progress" class="stat-value">0%</span>
+            </div>
+          </div>
+          <button id="retry-btn" class="btn btn-primary">再来一次</button>
+          <button id="gameover-menu-btn" class="btn btn-secondary">返回主菜单</button>
+        </div>
+      </div>
+      
+      <div id="victory-screen" class="overlay hidden">
+        <div class="menu-panel">
+          <h2>🎉 恭喜通关！</h2>
+          <div class="unlock-info" id="unlock-info"></div>
+          <div class="result-stats">
+            <div class="stat-item">
+              <span class="stat-label">最终得分</span>
+              <span id="victory-score" class="stat-value">0</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-label">剩余生命</span>
+              <span id="victory-health" class="stat-value">0</span>
+            </div>
+          </div>
+          <button id="next-level-btn" class="btn btn-primary">下一关</button>
+          <button id="victory-menu-btn" class="btn btn-secondary">返回主菜单</button>
+        </div>
+      </div>
+      
+      <div id="mobile-controls" class="mobile-controls">
+        <button id="btn-left" class="mobile-btn">◀</button>
+        <div class="mobile-btns-right">
+          <button id="btn-dash" class="mobile-btn">💨</button>
+          <button id="btn-jump" class="mobile-btn">⬆</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <script src="game.js"></script>
+</body>
+</html>
